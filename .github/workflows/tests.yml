@@ -1,0 +1,54 @@
+name: Tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  php-versions:
+    name: Read PHP versions
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.read.outputs.versions }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: read
+        run: echo "versions=$(tr -d '\n' < .github/php-versions.json)" >> "$GITHUB_OUTPUT"
+
+  tag-matches-mautic:
+    name: Tag equals the required Mautic version
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mautic_version="$(jq --raw-output '.require["mautic/core"]' composer.json)"
+          if [ "$GITHUB_REF_NAME" != "$mautic_version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match required mautic/core $mautic_version"
+            exit 1
+          fi
+
+  tests:
+    name: Tests on PHP ${{ matrix.php }}
+    needs: php-versions
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ${{ fromJSON(needs.php-versions.outputs.versions) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+          coverage: none
+
+      - name: Install dependencies
+        uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: highest
+          composer-options: --ignore-platform-req=ext-*
+
+      - name: Run tests
+        run: ./vendor/bin/phpunit

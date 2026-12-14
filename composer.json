@@ -3,14 +3,56 @@
   "license": "MIT",
   "type": "library",
   "description": "Mautic files available via composer for easier develop of a new bundle",
+  "repositories": [
+    {
+      "type": "git",
+      "url": "https://github.com/mautic/BazingaOAuthServerBundle.git"
+    },
+    {
+      "type": "git",
+      "url": "https://github.com/mautic/intl.git"
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "mautic/grapejs-builder",
+        "version": "1.0-RC4",
+        "type": "mautic-plugin",
+        "source": {
+          "url": "https://github.com/mautic/plugin-grapesjs-builder.git",
+          "type": "git",
+          "reference": "1.0-RC4"
+        },
+        "require": {
+          "composer/installers": "~1.0"
+        },
+        "extra": {
+          "installer-name": "GrapesJsBuilderBundle"
+        }
+      }
+    }
+  ],
   "require": {
-    "php": ">=5.6.19 < 7.2",
+    "php": ">=5.6.19 <7.2",
     "mautic/core": "2.11.0"
   },
   "require-dev": {
-    "php": ">=5.6.19",
-    "phpunit/phpunit": "^5.7"
+    "phpunit/phpunit": "^6.5 || ^7.5 || ^8.5 || ^9.6"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "FOM\\Tests\\": "FOM/Tests/",
+      "MauticPlugin\\MauticSkeletonBundle\\": "FOM/MauticSkeletonBundle/"
+    }
   },
   "minimum-stability": "dev",
-  "prefer-stable": true
+  "prefer-stable": true,
+  "config": {
+    "allow-plugins": false,
+    "policy": {
+      "advisories": {
+        "block": false
+      }
+    }
+  }
 }
