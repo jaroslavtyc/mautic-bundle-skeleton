@@ -1,11 +1,11 @@
 <?php
 namespace MauticPlugin\MauticSkeletonBundle\EventListener;
 
-use Mautic\CoreBundle\EventListener\CommonSubscriber;
 use Mautic\UserBundle\Event\UserEvent;
 use Mautic\UserBundle\UserEvents;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-class WhyMeSubscriber extends CommonSubscriber
+class WhyMeSubscriber implements EventSubscriberInterface
 {
 
     /**
