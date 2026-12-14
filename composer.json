@@ -34,7 +34,7 @@
   ],
   "require": {
     "php": ">=7.2.21 <7.4",
-    "mautic/core": "3.0.2"
+    "mautic/core": "3.1.2"
   },
   "require-dev": {
     "phpunit/phpunit": "^6.5 || ^7.5 || ^8.5 || ^9.6"
